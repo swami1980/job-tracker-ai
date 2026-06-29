@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Job Tracker AI",
+  "version": "1.2",
+  "description": "Extracts LinkedIn job listings and sends them to your local Job Tracker app",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": [
+    "https://www.linkedin.com/*",
+    "http://localhost:8002/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.linkedin.com/jobs/search*",
+        "https://www.linkedin.com/jobs/search-results*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Job Tracker AI"
+  }
+}
